@@ -73,6 +73,7 @@ object escenaDeInicio inherits Escena{
     game.addVisual(serrucho)
     game.addVisual(cofre)
     serrucho.volverAPosicion()
+    brujula.volverAPosicion()
     game.addVisual(llave)
     llave.volverAPosicion()
     game.addVisual(telaDeAraña)

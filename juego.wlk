@@ -82,7 +82,7 @@ object bote {
   }
 
   method maderaFaltante() {
-    return maderaNecesaria - maderaColocada
+    return 0.max(maderaNecesaria - maderaColocada)
   }
 
   method agregarMadera(cant) {
@@ -94,7 +94,7 @@ object bote {
   }
 
   method hiloFaltante() {
-    return hiloNecesario - hiloColocado
+    return 0.max(hiloNecesario - hiloColocado)
   }
 
   method reiniciarContadores() {
@@ -104,7 +104,7 @@ object bote {
   }
 
   method hayLoNecesario() {
-    return (maderaColocada >= maderaNecesaria) && (hiloNecesario >= hiloNecesario)  
+    return (maderaColocada >= maderaNecesaria) && (hiloColocado >= hiloNecesario)  
   }
 
   method cambiarEstado() {
@@ -132,6 +132,7 @@ object estadoSinMateriales {
      "Hilo Necesario: " + bote.hiloFaltante()) 
    }
   }
+
 }
 
 object estadoSinBrujula {

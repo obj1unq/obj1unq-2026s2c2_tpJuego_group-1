@@ -31,6 +31,15 @@ class Enemigo {
 
 
 class Araña inherits Enemigo(direccion = derecha) {
+  var velocidad = 300
+
+  method velocidad() {
+    return velocidad
+  }
+
+  method aumentarVelocidad() {
+    velocidad += 2000
+  }
 
   override method image() = "arana.png"
 
@@ -75,6 +84,7 @@ object constructorSerpiente{
     const serpiente = new Serpiente(position = posicion, direccion = abajo )
     game.addVisual(serpiente)
     game.onTick(velocidad, serpiente.identity(), {=> serpiente.mover()}) 
+    creadorDeSerpiente.añadirSerpiente(serpiente)
   }
 }
 
@@ -82,7 +92,8 @@ object constructorAraña{
   method construir(velocidad,posicion){
     const araña = new Araña(position = posicion, direccion = derecha)
     game.addVisual(araña)
-    game.onTick(velocidad, araña.identity(), {=> araña.mover()}) 
+    game.onTick(araña.velocidad(), araña.identity(), {=> araña.mover()}) 
+    creadorDeArañas.añadorArana(araña)
   }
 }
 

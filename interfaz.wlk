@@ -145,6 +145,20 @@ object estadoDelDia {
   
 }
 
+object oleadaActual {
+  method position() {
+    return game.at(2,11)
+  }
+
+  method text() {
+    return "Oleada Actual: " ++ controladorDeDiaNoche.oleadaActual()
+  }
+
+  method textColor() = "FF0000FF"
+
+
+}
+
 object dia {
   method image() {
     return "logoSol.png"
@@ -160,7 +174,8 @@ object noche {
     return "logoLuna.png"
   }
 
-  
+
+
   method siguiente() {
     return dia
   }

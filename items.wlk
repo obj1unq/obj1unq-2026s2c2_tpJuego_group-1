@@ -42,10 +42,13 @@ class ItemEquipable inherits Item{ //Clase Particular de item que es equipable p
 
 }
 
-object telaDeAraña inherits Item{
+class TelaDeAraña inherits Item{
+  const position
+
+  
   override method image() = "telaArana.png"
   
-  override method position() = game.at(2,4)
+  override method position() = position
 
   override method interactuarConJugador(jugador) {
     jugador.agregarHilo()

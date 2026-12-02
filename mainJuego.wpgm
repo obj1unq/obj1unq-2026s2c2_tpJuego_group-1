@@ -9,7 +9,6 @@ import items.*
 
 
 
-
 object config {
 	method configurarEscenario() {
 		game.title("TheIsla")
@@ -24,13 +23,14 @@ program PepitaGame {
 	config.configurarEscenario()
 	game.addVisual(controladorDeDiaNoche)
 
+	
 
-	constructorAraña.construir(300,game.at(0,2))
-	constructorAraña.construir(500,game.at(10,1))
-	constructorAraña.construir(500,game.at(10,3))
-	constructorSerpiente.construir(300, game.at(5,10) )
-	constructorSerpiente.construir(300, game.at(4,10) )
-	constructorSerpiente.construir(300, game.at(3,10) )
+	//constructorAraña.construir(300,game.at(0,2))
+	//constructorAraña.construir(500,game.at(10,1))
+	//constructorAraña.construir(500,game.at(10,3))
+	//constructorSerpiente.construir(300, game.at(5,10) )
+	//constructorSerpiente.construir(300, game.at(4,10) )
+	//constructorSerpiente.construir(300, game.at(3,10) )
 
 	
 
@@ -42,6 +42,7 @@ program PepitaGame {
 	game.addVisual(personajeVida)
 	game.addVisual(personajeMadera)
 	game.addVisual(personajeHilo)
+	game.addVisual(oleadaActual)
 	game.addVisual(personajeInventario)
 	game.addVisual(personajeHidratacion) //MAL NOMBRE
 	//SECTOR INTERFAZ
@@ -53,8 +54,6 @@ program PepitaGame {
 	game.addVisual(arbol1)
 	game.addVisual(arbol2)
 	game.addVisual(arbol3)
-	const agua1 = new Agua()
-	game.addVisual(agua1)
 	game.addVisual(bote)
 	//SECTOR COSAS DEL MAPA
 

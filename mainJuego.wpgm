@@ -1,20 +1,82 @@
 import wollok.game.*
+import juego.*
+import jugador.*
+import enemigos.*
+import interfaz.*
+import controlador.*
+import pantallas.*
+import items.*
 
-import juego.pepita
+
+
 
 object config {
-
 	method configurarEscenario() {
-		game.title("Pepita")
-		game.height(10)
+		game.title("TheIsla")
+		game.height(13)
 		game.width(10)
 	}
 }
+
 program PepitaGame {
 
+
 	config.configurarEscenario()
+	game.addVisual(controladorDeDiaNoche)
+
+
+	constructorAraña.construir(300,game.at(0,2))
+	constructorAraña.construir(500,game.at(10,1))
+	constructorAraña.construir(500,game.at(10,3))
+	constructorSerpiente.construir(300, game.at(5,10) )
+	constructorSerpiente.construir(300, game.at(4,10) )
+	constructorSerpiente.construir(300, game.at(3,10) )
+
 	
-	game.addVisualCharacter(pepita)
+
+
+	//SECTOR INTERFAZ
+	//game.addVisual(jugador)
+	game.addVisual(fondoInterfaz)
+	game.addVisual(estadoDelDia)
+	game.addVisual(personajeVida)
+	game.addVisual(personajeMadera)
+	game.addVisual(personajeHilo)
+	game.addVisual(personajeInventario)
+	game.addVisual(personajeHidratacion) //MAL NOMBRE
+	//SECTOR INTERFAZ
+
+	game.onCollideDo(jugador, {objeto => objeto.interactuarConJugador(jugador)})
+
+
+	//SECTOR COSAS DEL MAPA
+	game.addVisual(arbol1)
+	game.addVisual(arbol2)
+	game.addVisual(arbol3)
+	const agua1 = new Agua()
+	game.addVisual(agua1)
+	game.addVisual(bote)
+	//SECTOR COSAS DEL MAPA
+
+	//game.onCollideDo(agua1, {jugador => jugador.hidratarse(agua1.aguaQueAporta())})
+
+	keyboard.enter().onPressDo({controladorDeEscenas.interactuar()})
+	keyboard.left().onPressDo({jugador.mover(izquierdaJugador)})
+    keyboard.right().onPressDo({jugador.mover(derechaJugador)})
+    keyboard.up().onPressDo({jugador.mover(arribaJugador)})
+    keyboard.down().onPressDo({jugador.mover(abajoJugador)})
+
+
+	//MENUS
+	game.addVisual(controladorDeEscenas)
+
+	
 
 	game.start()
 }
+
+/*
+COMANDO SI NO ANDA LA TERMINAL
+wollok run mainJuego.PepitaGame --skipValidations --port 4200
+
+*/

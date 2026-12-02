@@ -59,6 +59,7 @@ object controladorDeEscenas {
     timerDiaYNoche.stop()
     timerDesidratacion.stop()
     timerMurcielagos.stop()
+    creadorDeMurcielagos.sacarTodosLosMurcielagos()
     escenaActual = escenaDeVictoria
     
   }
@@ -67,11 +68,9 @@ object controladorDeEscenas {
 object escenaDeInicio inherits Escena{
 
   override method interactuar() {
-    game.addVisual(new Madera())
     bote.reiniciarContadores()
     estadoDelDia.reiniciarDia()
     game.addVisual(serrucho)
-    game.addVisual(cofre)
     serrucho.volverAPosicion()
     brujula.volverAPosicion()
     game.addVisual(llave)
@@ -117,6 +116,7 @@ object escenaDeMuerte inherits Escena{
 object escenaDeVictoria inherits Escena{
 
   override method interactuar() {
+
     timerDiaYNoche.stop()
     timerDesidratacion.stop()
     timerMurcielagos.stop()

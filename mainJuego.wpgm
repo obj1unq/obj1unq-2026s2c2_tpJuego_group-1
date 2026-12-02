@@ -24,22 +24,6 @@ program PepitaGame {
 	config.configurarEscenario()
 	game.addVisual(controladorDeDiaNoche)
 
-    
-	//game.onTick(20000, "cambirEstado", {=> controladorDeDiaNoche.cambiarEstado()})
-	//game.onTick(2000, "descontarAgua", {=> jugador.consumirAgua()})
-	
-	//si el personaje colisiona con un enemigo, llamar al metodo colisionaCon(enemigo)
-	//ej: si colisiona con araña, llamar a colisionaCon(araña)
-	//y eso hace que se llame a ese metodo en personaje que lo que hace es que
-	//reduce la cantidad de vida del personaje en funcion a la cantidad de daño que aporta el enemigo en cuestion
-	//es un metodo reutilizable para cualquier otro enemigo, ya que dañoQueAporta() es un mensaje polimorfico
-	//que tienen todos los enemigos
-	//no se si es la unica solucion, pero creo que seria mejor que el personaje reaccione a los enemigos de esta forma
-	//en vez de que los enemigos reaccionen a el
-	//por ejemplo, si un enemigo le tira una lanza ponele, el metodo se llamaria si el personaje colisiona con la lanza que le tiro el enemigo en cuestion
-	//por ende, siempre tenemos al personaje reaccionando a los enemigos y no al reves donde el enemigo llamaria a un metodo para quitarle vida al personaje
-	//NO BORRAR ESTE COMENTARIO, ES PARA DESPUES MOSTRARLO EN CLASE
-
 
 	constructorAraña.construir(300,game.at(0,2))
 	constructorAraña.construir(500,game.at(10,1))

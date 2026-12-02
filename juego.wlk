@@ -121,13 +121,13 @@ object estadoSinMateriales {
   }
 
   method interactuarConJugador(jugador) {
+    bote.agregarMadera(jugador.madera())
+    bote.agregarHilo(jugador.hiloActual())
+    jugador.sacarMadera()
+    jugador.sacarHilo()
     if (bote.hayLoNecesario()){
       bote.cambiarEstado()
     }else{
-      bote.agregarMadera(jugador.madera())
-      bote.agregarHilo(jugador.hiloActual())
-      jugador.sacarMadera()
-      jugador.sacarHilo()
       game.say(bote, "Madera Faltante: " + bote.maderaFaltante().toString() +
      "Hilo Necesario: " + bote.hiloFaltante()) 
    }

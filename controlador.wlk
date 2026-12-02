@@ -136,7 +136,7 @@ object estadoNocheInicial inherits EstadoDia {
 
   override method realizarAccion(){
     estadoDelDia.cambiarEstado()
-    //game.addVisual(cofre)
+    game.addVisual(cofre)
     timerMurcielagos.start()
   }  
 }

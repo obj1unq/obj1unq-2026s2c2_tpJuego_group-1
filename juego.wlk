@@ -67,7 +67,7 @@ object sinTalar {
 object bote {
 
   const maderaNecesaria = 100 //cambiar
-  const hiloNecesario = 1 //cambiar
+  const hiloNecesario = 13 //cambiar
   var maderaColocada = 0
   var hiloColocado = 0
   
@@ -160,12 +160,21 @@ class Madera {
 }
 
 class Agua {
+
+  var x = 5
+  var y = 5
+
   method image() = "agua.png"
   
-  method position() = game.at(2, 3)
+  method position() = game.at(x, y)
 
   method interactuarConJugador(jugador) {
     jugador.hidratarse(aguaQueAporta)
+  }
+
+  method cambiarPosicion() {
+    x = 0.randomUpTo(game.width()).truncate(0)
+    y = 0.randomUpTo(game.height() - 3).truncate(0)
   }
 
 const property aguaQueAporta = 5

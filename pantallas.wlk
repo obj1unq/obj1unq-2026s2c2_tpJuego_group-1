@@ -31,9 +31,13 @@ object controladorDeEscenas {
   method jugadorAMuerto(pantalla) {
 
     creadorDeMurcielagos.sacarTodosLosMurcielagos() //Por ahora
+    creadorDeArañas.sacarTodosLasArana()
+    creadorDeSerpiente.sacarTodasLasSerpientes()
+    constructorTelaAraña.sacarTodasLasTelas()
+    game.removeVisual(agua1)
     game.removeVisual(brujula) //por ahora
     game.removeVisual(cofre)
-    game.removeVisual(telaDeAraña) //Elimino loss objetos del inventario
+
     game.removeVisual(serrucho)
     game.removeVisual(llave)
     
@@ -55,11 +59,15 @@ object controladorDeEscenas {
   method cambiarAVictoria() {
     game.removeVisual(serrucho)
     game.removeVisual(brujula)
+    game.removeVisual(agua1)
+    constructorTelaAraña.sacarTodasLasTelas()
     game.removeVisual(jugador)
     timerDiaYNoche.stop()
     timerDesidratacion.stop()
     timerMurcielagos.stop()
     creadorDeMurcielagos.sacarTodosLosMurcielagos()
+    creadorDeArañas.sacarTodosLasArana()
+    creadorDeSerpiente.sacarTodasLasSerpientes()
     escenaActual = escenaDeVictoria
     
   }
@@ -75,7 +83,6 @@ object escenaDeInicio inherits Escena{
     brujula.volverAPosicion()
     game.addVisual(llave)
     llave.volverAPosicion()
-    game.addVisual(telaDeAraña)
     jugador.empezarPartida()
     game.addVisual(jugador)
     arbol1.reiniciarArbol()

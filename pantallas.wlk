@@ -33,6 +33,7 @@ object controladorDeEscenas {
     creadorDeMurcielagos.sacarTodosLosMurcielagos() //Por ahora
     creadorDeArañas.sacarTodosLasArana()
     creadorDeSerpiente.sacarTodasLasSerpientes()
+    constructorTelaAraña.sacarTodasLasTelas()
     game.removeVisual(agua1)
     game.removeVisual(brujula) //por ahora
     game.removeVisual(cofre)
@@ -58,6 +59,8 @@ object controladorDeEscenas {
   method cambiarAVictoria() {
     game.removeVisual(serrucho)
     game.removeVisual(brujula)
+    game.removeVisual(agua1)
+    constructorTelaAraña.sacarTodasLasTelas()
     game.removeVisual(jugador)
     timerDiaYNoche.stop()
     timerDesidratacion.stop()

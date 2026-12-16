@@ -82,11 +82,19 @@ object creadorDeSerpiente {
 
 
 object constructorTelaAraña{
+
+  const todasLasTelas = #{}
+
   method construir(){
     const x = 0.randomUpTo(game.width()).truncate(0)
     const y = 0.randomUpTo(game.height() - 3).truncate(0)
     const tela = new TelaDeAraña(position = game.at(x,y))
+    todasLasTelas.add(tela)
     game.addVisual(tela)
+  }
+
+  method sacarTodasLasTelas() {
+    todasLasTelas.forEach({tela => game.removeVisual(tela)})
   }
 }
 
@@ -112,6 +120,7 @@ object controladorDeDiaNoche {
   }
 
   method reiniciarEstado() {
+    oleadaActual = 1
     estado = estadoInicial
     estado.realizarAccion()
   }
